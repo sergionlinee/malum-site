@@ -3,10 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="malum-version" content="2026-10-26-eye-destination-v2">
+  <meta name="malum-version" content="2026-11-10-v9-r2">
   <meta name="theme-color" content="#1825ff">
-  <meta name="description" content="Malum. Dünya, toplum, teknoloji ve sanat. Neyi değiştirdiğiyle ilgileniyoruz.">
-  <title>Malum — Neyi değiştirdiğiyle ilgileniyoruz</title>
+  <meta name="description" content="Malum olanın meçhul tarafı. Her gün gördüğün şeylerin hiç duymadığın hikâyeleri: tarih, bilim, sanat, teknoloji ve şehir, bir buçuk dakikada.">
+  <title>MALUM v9 — Malum olanın meçhul tarafı</title>
+  <link rel="canonical" href="https://malumtr.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Malum">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://malumtr.com/">
+  <meta property="og:title" content="Malum — Malum olanın meçhul tarafı">
+  <meta property="og:description" content="Her gün gördüğün şeylerin hiç duymadığın hikâyeleri. Bir buçuk dakikada.">
+  <meta property="og:image" content="https://malumtr.com/assets/image-02-d796f83b60.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/image-01-47515d2326.svg">
   <link rel="preload" as="image" href="assets/image-02-d796f83b60.webp">
   <style>@font-face{font-family:Malum;src:url('assets/font-03-200e04b179.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
@@ -83,13 +92,74 @@
 @media(max-width:720px){.flow-study{padding:100px 22px 65px}.flow-topline{font-size:7px;letter-spacing:.06em;margin-bottom:30px}.flow-layout{display:flex;flex-direction:column;align-items:stretch;gap:24px;min-height:0}.flow-copy{padding:0}.flow-kicker{font-size:8px;margin-bottom:20px}.flow-copy h2{font-size:clamp(54px,12vw,86px);margin-bottom:24px}.flow-deck{font-size:13px;line-height:1.7;max-width:330px}.flow-signature{display:none}.flow-source{font-size:7px;margin-top:20px}.flow-stage{width:100%;max-width:560px}.flow-stage[data-kind=portre]{width:83%;max-width:340px}.flow-art figcaption{font-size:7px;gap:12px}}
 
 </style>
-</head>
-<body>
+<style>
+/* v8 — içerik yenilemesi ve küçük tasarım dokunuşları (10 Kasım 2026) */
+::selection{background:var(--lime);color:var(--ink)}
+.section-heading .demo-label{opacity:.6;margin-bottom:14px}
+.image-number{left:14px;bottom:14px;padding:7px 10px;background:#103f3dd9}
+.feature-copy p.eyebrow{font:9px Arial,sans-serif;letter-spacing:.14em;line-height:1.6;opacity:1;max-width:none;margin:0}
+.feature-copy h3,.small-story h3,.reel h3,.manifesto h2,.flow-copy h2{text-wrap:balance}
+.story-grid{gap:64px 40px}
+.small-story .story-meta span:last-child,.reel .story-meta span:last-child{opacity:.55}
+/* Kapanış cümleleri şeridi */
+.ticker{background:#003b36;color:var(--cream);border-top:1px solid #faf5e826;overflow:hidden;padding:22px 0}
+.ticker{scrollbar-width:none}.ticker::-webkit-scrollbar{display:none}
+.ticker-track{display:flex;width:max-content}
+.nav.is-away{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.ticker:not(.is-live){overflow-x:auto}
+.ticker.is-live .ticker-track{animation:ticker 90s linear infinite}
+.ticker.is-live:hover .ticker-track{animation-play-state:running}
+.ticker-group{display:flex;flex:none;align-items:center;margin:0;padding:0;list-style:none}
+.ticker-group li{display:flex;align-items:center;white-space:nowrap;font-family:Georgia,serif;font-style:italic;font-size:clamp(18px,2vw,28px);letter-spacing:-.02em}
+.ticker-group b{font-family:Malum,'Arial Narrow',Arial,sans-serif;font-style:normal;font-weight:700;letter-spacing:-.045em;color:var(--lime);margin-right:.32em}
+.ticker-group svg{width:34px;height:22px;margin:0 36px;color:var(--lime);opacity:.7;flex:none}
+@keyframes ticker{to{transform:translateX(-50%)}}
+/* Video kartları */
+.reel h3{font-size:clamp(17px,1.55vw,23px);font-weight:700;line-height:1.1;letter-spacing:-.045em;margin:9px 0 0}
+.reel-play .story-arrow{transition:background .2s,transform .3s}
+.reel-play:hover .story-arrow{transform:scale(1.08)}
+/* Hikâye penceresi */
+.dialog-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px;align-items:center}
+.dialog-media video{display:block;width:100%;aspect-ratio:9/16;max-height:calc(90svh - 150px);object-fit:contain;background:#062f2e}
+.dialog-copy h2{font-size:clamp(30px,3.6vw,46px);margin:0 0 22px;text-wrap:balance}
+.dialog-text{font:16px/1.75 Arial,sans-serif;margin:0}
+.dialog-quote{font-family:Georgia,serif;font-style:italic;font-size:clamp(19px,2vw,24px);line-height:1.3;letter-spacing:-.02em;color:var(--blue);border-top:1px solid #103f3d33;padding-top:20px;margin:26px 0 0}
+/* Alt çağrı */
+.footer-cta{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding-bottom:56px;margin-bottom:56px;border-bottom:1px solid #faf5e842}
+.footer-cta h2{font-size:clamp(44px,6.4vw,104px);font-weight:700;letter-spacing:-.06em;line-height:1;margin:0}
+.footer-cta h2 em{font-family:Georgia,serif;font-weight:400;color:var(--lime)}
+.footer-cta p{font:14px/1.6 Arial,sans-serif;opacity:.8;max-width:340px;margin:20px 0 0}
+.follow{display:inline-flex;align-items:center;gap:26px;height:56px;padding:0 24px;border-radius:8px;background:var(--lime);color:var(--ink);font:700 11px Arial,sans-serif;letter-spacing:.07em;transition:transform .25s cubic-bezier(.2,.6,.2,1)}
+.follow span{font-size:22px}
+.follow:hover{transform:translateY(-3px)}
+.footer a:focus-visible{outline-color:var(--lime)}
+/* Kaydırınca beliren öğeler */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.6,.2,1);transition-delay:var(--reveal-delay,0s)}
+.reveal.is-in{opacity:1;transform:none}
+@media(max-width:720px){
+ .story-grid{gap:45px}
+ .ticker{padding:16px 0}
+ .ticker-group svg{width:26px;height:17px;margin:0 22px}
+ .reel h3{font-size:17px}
+ .dialog-grid{grid-template-columns:1fr;gap:24px}
+ .dialog-media{width:min(280px,78%);margin:0 auto}
+ .dialog-media video{max-height:none}
+ .dialog-text{font-size:14px}
+ .footer-cta{padding-bottom:40px;margin-bottom:40px}
+ .footer-cta p{font-size:13px}
+ .follow{height:50px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="assets/v9.css"></head>
+<body data-root="">
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="eye" viewBox="0 0 160 100"><path d="M8 53C50 45 70 4 109 12C134 17 145 39 152 59C128 28 105 20 77 36C48 54 26 64 8 53ZM8 55C41 99 90 106 122 78C134 67 143 60 152 59C121 51 100 76 73 79C43 83 24 68 8 55Z" fill="currentColor"/><circle cx="83" cy="56" r="14" fill="currentColor"/></symbol></defs></svg>
   <a class="skip-link" href="#icerikler">İçeriklere geç</a>
   <div class="intro" id="intro" role="status" aria-label="Malum açılıyor">
     <svg class="intro-eye" viewBox="0 0 160 100" aria-hidden="true"><use href="#eye"/></svg>
-    <span class="intro-label">BAKIŞ AÇISI DEĞİŞİR.</span>
+    <span class="intro-label">MALUM DEYİP GEÇME.</span>
     <button class="intro-skip" type="button">GEÇ ↗</button>
   </div>
   <noscript><style>.intro{display:none}.hero-canvas{display:none}.reveal-art{opacity:0}.gallery-item{opacity:1}</style></noscript>
@@ -98,13 +168,13 @@
       <svg class="wordmark-art" viewBox="0 0 1774 887" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
         <defs><filter id="wordmarkBlue" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
           <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 -1 2 0 -.75" result="letters"/>
-          <feFlood flood-color="currentColor" result="ink"/><feComposite in="ink" in2="letters" operator="in"/>
+          <feFlood flood-color="#1825ff" result="ink"/><feComposite in="ink" in2="letters" operator="in"/>
         </filter></defs>
         <image href="assets/image-05-8fe71bf6dd.webp" width="1774" height="887" filter="url(#wordmarkBlue)"/>
       </svg>
     </a>
-    <div class="nav-right">
-      <a class="content-link" href="#icerikler">İÇERİK <span aria-hidden="true">↘</span></a>
+    <div class="nav-right"><a class="v9-home-link" href="sayfalar/giris.html" id="navAccountBtn" data-open-auth="welcome" data-account-label>GİRİŞ YAP</a>
+      <a class="content-link" href="#icerikler">HİKÂYELER <span aria-hidden="true">↘</span></a>
       <button class="eye-button" type="button" id="eyeToggle" aria-label="Kolajı göster" aria-pressed="false" aria-controls="heroStage"><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#eye"/></svg></button>
     </div>
   </header>
@@ -113,54 +183,69 @@
       <div class="sequence-sticky">
         <div class="transition-backdrop" aria-hidden="true">
           <div class="transition-title">
-            <span class="transition-note">AYNI DÜNYA. BAŞKA BİR BAKIŞ.</span>
-            <div class="big-type type-one">Aynı dünya;</div>
-            <div class="big-type type-two">farklı bakış açısı.</div>
+            <span class="transition-note">TANIDIK OLANIN GİZLİ HİKÂYESİ.</span>
+            <div class="big-type type-one">Her malumun</div>
+            <div class="big-type type-two">bir meçhulü var.</div>
           </div>
           <svg class="signature-eye" viewBox="0 0 160 100"><use href="#eye"/></svg>
         </div>
         <div class="hero-sheet" id="heroSheet">
           <canvas class="contour-canvas" id="contourCanvas" aria-hidden="true"></canvas>
-          <h1 class="sr-only" id="heroTitle">Malum — Neyi değiştirdiğiyle ilgileniyoruz.</h1>
+          <h1 class="sr-only" id="heroTitle">Malum — Malum olanın meçhul tarafı.</h1>
           <figure class="hero-figure" id="heroFigure">
             <div class="hero-stage" id="heroStage" tabindex="0" role="group" aria-label="Malum hareketli kapak. İmleci hareket ettirerek kolajı keşfedin. Klavyede yön tuşlarını kullanın.">
               <img class="original-art" src="assets/image-02-d796f83b60.webp" width="1254" height="1254" alt="Krem ve petrol yeşili optik kıvrımların üzerinde saks mavisi MALUM logosu" fetchpriority="high">
               <img class="reveal-art" id="revealArt" src="assets/image-06-aa0405358d.webp" width="1024" height="576" alt="" aria-hidden="true">
               <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
             </div>
-            <figcaption>Neyi değiştirdiğiyle <em>ilgileniyoruz.</em></figcaption>
+            <figcaption>Malum olanın <em>meçhul tarafı.</em></figcaption>
           </figure>
-          <div class="hero-bottom"><p>DÜNYA <span>·</span> TOPLUM <span>·</span> TEKNOLOJİ <span>·</span> SANAT</p><a href="#icerikler">HİKÂYELERE GEÇ <span class="round-arrow" aria-hidden="true">↓</span></a></div>
+          <div class="hero-bottom"><p>TARİH <span>·</span> BİLİM <span>·</span> SANAT <span>·</span> TEKNOLOJİ <span>·</span> ŞEHİR</p><a href="#icerikler">HİKÂYELERE GEÇ <span class="round-arrow" aria-hidden="true">↓</span></a></div>
         </div>
         <figure class="signature-art" id="signatureArt" aria-hidden="true"><img src="assets/image-07-a3e93b633b.webp" alt=""></figure>
       </div>
     </section>
     <section class="manifesto" aria-labelledby="manifestoTitle">
-      <p class="eyebrow">DÜNYAYA BAKMANIN TEK BİR YOLU YOK.</p>
-      <h2 id="manifestoTitle">Olanı görüyoruz.<br><em>Değişeni</em> arıyoruz.</h2>
-      <div class="manifesto-bottom"><p>Bir fikir, bir kırılma, bir görüntü.<br>Bugünü değiştiren hikâyelerin peşindeyiz.</p><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#eye"/></svg></div>
+      <p class="eyebrow">MALUM (İSİM): HERKES TARAFINDAN BİLİNEN, GİZLİ OLMAYAN, ÖĞRENİLMİŞ ŞEY. — TDK</p>
+      <h2 id="manifestoTitle">Hep gördün.<br><em>Hiç</em> sormadın.</h2>
+      <div class="manifesto-bottom"><p>Bir kule, bir logo, bir kelime, bir şarkı.<br>Tanıdık şeylerin gizli hikâyesi, bir buçuk dakikada.</p><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#eye"/></svg></div>
+    </section>
+    <section class="ticker" id="ticker" aria-label="Malum videolarının kapanış cümleleri">
+      <div class="ticker-track"><ul class="ticker-group">
+        <li><b>Malum,</b> zamanı bile birileri kurar.<svg viewBox="0 0 160 100" aria-hidden="true"><use href="#eye"/></svg></li>
+        <li><b>Malum,</b> makineleri de insan eğitir.<svg viewBox="0 0 160 100" aria-hidden="true"><use href="#eye"/></svg></li>
+        <li><b>Malum,</b> efsanelerin de bir memleketi vardır.<svg viewBox="0 0 160 100" aria-hidden="true"><use href="#eye"/></svg></li>
+        <li><b>Malum,</b> kelimeler alışkanlıklarımızdan uzun yaşar.<svg viewBox="0 0 160 100" aria-hidden="true"><use href="#eye"/></svg></li>
+        <li><b>Malum,</b> her devrimin bir şarkısı vardır.<svg viewBox="0 0 160 100" aria-hidden="true"><use href="#eye"/></svg></li>
+        <li><b>Malum,</b> iyi bir hikâye tarihten daha lezzetlidir.<svg viewBox="0 0 160 100" aria-hidden="true"><use href="#eye"/></svg></li>
+        <li><b>Malum,</b> her küçük iz büyük resmin parçasıdır.<svg viewBox="0 0 160 100" aria-hidden="true"><use href="#eye"/></svg></li>
+        <li><b>Malum,</b> bazen efsane gerçeğe daha iyi oturur.<svg viewBox="0 0 160 100" aria-hidden="true"><use href="#eye"/></svg></li>
+        <li><b>Malum,</b> tarih her zaman oradadır.<svg viewBox="0 0 160 100" aria-hidden="true"><use href="#eye"/></svg></li>
+      </ul></div>
     </section>
     <section class="editorial" id="icerikler" aria-labelledby="editorialTitle">
-      <div class="section-heading"><div><h2 id="editorialTitle">Bakmaya değer.</h2></div></div>
+      <div class="section-heading"><div><p class="eyebrow">MALUM / SEÇKİ</p><h2 id="editorialTitle">Bakmaya değer.</h2></div><span class="demo-label">5 HİKÂYE</span></div>
       <button class="feature-story story-button" type="button" data-story="0" aria-haspopup="dialog">
-        <div class="image-wrap"><img src="assets/image-08-3845a909a6.webp" alt="Bir işlemciden yükselen kobalt mavisi dağlar" loading="lazy" width="1536" height="1024"><span class="story-arrow" aria-hidden="true">↗</span><span class="image-number">01 / MALUM</span></div>
-        <div class="feature-copy"><h3>Gelecek,<br>kimin elinde?</h3><p>Yapay zekâ yalnızca yaptığımız işleri değil, karar verme biçimimizi de değiştirirken.</p><span class="read-label">HİKÂYEYE BAK <span aria-hidden="true">↗</span></span></div>
+        <div class="image-wrap"><img src="assets/feat-apple.webp" alt="Çizim masasında elma eskizleri, ısırılmış bir elma ve birkaç kiraz" loading="lazy" width="1200" height="1200"><span class="story-arrow" aria-hidden="true">▶</span><span class="image-number">01 / 05</span></div>
+        <div class="feature-copy"><p class="eyebrow">TEKNOLOJİ · 1:20</p><h3>O ısırık<br>Turing için mi?</h3><p>Hikâye dokunaklı: logodaki ısırık, Alan Turing'e bir selam. Asıl sebep ise bir kiraz.</p><span class="read-label">HİKÂYEYİ İZLE <span aria-hidden="true">↗</span></span></div>
       </button>
       <div class="story-grid">
-        <button class="story-button small-story" type="button" data-story="1" aria-haspopup="dialog"><div class="image-wrap"><img src="assets/image-09-27c6b0a6dc.webp" alt="Bir plağın üzerinde kâğıttan şehir ve turuncu güneş" loading="lazy" width="1536" height="1024"><span class="story-arrow" aria-hidden="true">↗</span></div><h3>Bir şehrin hafızası<br>nerede saklanır?</h3></button>
-        <button class="story-button small-story" type="button" data-story="2" aria-haspopup="dialog"><div class="image-wrap"><img src="assets/image-10-42cc91805f.webp" alt="Işıklarla örülü minyatür şehir" loading="lazy" width="1080" height="1350"><span class="story-arrow" aria-hidden="true">▶</span></div><h3>Bir ağ sustuğunda,<br>şehirde ne değişir?</h3></button>
+        <button class="story-button small-story" type="button" data-story="1" aria-haspopup="dialog"><div class="image-wrap"><img src="assets/feat-strava.webp" alt="Gece şehir ışıklarının önünde, bilekte rota çizen bir akıllı saat" loading="lazy" width="1100" height="1100" style="object-position:50% 46%"><span class="story-arrow" aria-hidden="true">▶</span></div><div class="story-meta"><span>TEKNOLOJİ</span><span>1:14</span></div><h3>Sabah koşusu,<br>gizli üsleri ele verdi.</h3></button>
+        <button class="story-button small-story" type="button" data-story="2" aria-haspopup="dialog"><div class="image-wrap"><img src="assets/feat-saat.webp" alt="Kalabalık bir tren istasyonunda merdivene çıkıp duvar saatini ayarlayan görevli" loading="lazy" width="1200" height="900" style="object-position:50% 30%"><span class="story-arrow" aria-hidden="true">▶</span></div><div class="story-meta"><span>TARİH</span><span>1:07</span></div><h3>Bir günde<br>iki kez öğle oldu.</h3></button>
+        <button class="story-button small-story" type="button" data-story="3" aria-haspopup="dialog"><div class="image-wrap"><img src="assets/feat-kizkulesi.webp" alt="Gün batımında Kız Kulesi'ne yaklaşan bir kayık" loading="lazy" width="1100" height="1100" style="object-position:50% 52%"><span class="story-arrow" aria-hidden="true">▶</span></div><div class="story-meta"><span>ŞEHİR</span><span>1:20</span></div><h3>Boğaz'ın en romantik<br>karantinası.</h3></button>
+        <button class="story-button small-story" type="button" data-story="4" aria-haspopup="dialog"><div class="image-wrap"><img src="assets/feat-kolezyum.webp" alt="Kemerlerine evler ve bir kale eklenmiş Orta Çağ Kolezyum'u" loading="lazy" width="1200" height="800"><span class="story-arrow" aria-hidden="true">▶</span></div><div class="story-meta"><span>TARİH</span><span>1:07</span></div><h3>Kolezyum'da<br>kiracı olmak.</h3></button>
       </div>
     </section>
     <section class="flow-study" id="deney-portre" aria-labelledby="flowTitle-portre" data-study="portre">
       <div class="flow-shell">
         <div class="flow-layout">
           <div class="flow-copy">
-            <p class="flow-kicker">BAKIŞ AÇISI DEĞİŞİR.</p>
-            <h2 id="flowTitle-portre">Bir yüz.<br><em>Bin ihtimal.</em></h2>
-            <p class="flow-deck">Gerçeklik, renk, sınır, doku. Bir görüntü dönüşürken, ona yüklediğimiz anlam da değişiyor.</p>
+            <p class="flow-kicker">MALUM NASIL BAKAR · 01 / 03</p>
+            <h2 id="flowTitle-portre">Aynı yüz.<br><em>Başka hikâye.</em></h2>
+            <p class="flow-deck">Bir şeyi her gün görünce sormayı bırakırız. Malum aynı şeye bir kez daha bakar: kim yaptı, neden böyle, önceden neydi?</p>
           </div>
           <figure class="flow-art">
-            <div class="flow-stage" data-kind="portre"><video id="flowVideo-portre" src="assets/gpt-v2/referans-portre.mp4" poster="assets/gpt-v2/portre.jpg" muted playsinline preload="metadata" aria-label="FASHION PORTRAIT STUDY"></video></div>
+            <div class="flow-stage" data-kind="portre"><video id="flowVideo-portre" src="assets/gpt-v2/referans-portre.mp4" poster="assets/gpt-v2/portre.jpg" muted playsinline preload="metadata" aria-label="Dönüşen bir portre animasyonu"></video></div>
           </figure>
         </div>
       </div>
@@ -169,11 +254,12 @@
       <div class="flow-shell">
         <div class="flow-layout">
           <div class="flow-copy">
+            <p class="flow-kicker">MALUM NASIL BAKAR · 02 / 03</p>
             <h2 id="flowTitle-zeka">Bir makine<br><em>ne görür?</em></h2>
-            <p class="flow-deck">İki el. Aralarında bir dünya. İnsan anlam arıyor. Makine olasılık. Aynı görüntü, iki ayrı bakış.</p>
+            <p class="flow-deck">İki el görür, aradaki mesafeyi ölçer. İnsan ise sorar: kim uzandı, neden dokunamadı? Malum'un işi o soru.</p>
           </div>
           <figure class="flow-art">
-            <div class="flow-stage" data-kind="zeka"><video id="flowAiVideo" src="assets/gpt-v2/referans-zeka.mp4" poster="assets/gpt-v2/eller.jpg" muted playsinline preload="metadata" aria-label="AI MOTION STUDY"></video>
+            <div class="flow-stage" data-kind="zeka"><video id="flowAiVideo" src="assets/gpt-v2/referans-zeka.mp4" poster="assets/gpt-v2/eller.jpg" muted playsinline preload="metadata" aria-label="Birbirine uzanan iki el animasyonu"></video>
 <svg id="aiTypography" viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" hidden>
             <defs><clipPath id="aiLeftWord"><rect x="59" y="310" width="205" height="42"/></clipPath><clipPath id="aiRightWord"><rect x="347" y="310" width="336" height="42"/></clipPath></defs>
             <g clip-path="url(#aiLeftWord)"><rect x="59" y="310" width="205" height="42" fill="#000"/><text x="64" y="347" font-family="Menlo,Consolas,monospace" font-size="48" font-weight="400" fill="#fff" textLength="193" lengthAdjust="spacing">malum</text></g>
@@ -187,39 +273,112 @@
       <div class="flow-shell">
         <div class="flow-layout">
           <div class="flow-copy">
-            <h2 id="flowTitle-glitch">Kusursuzluğa<br><em>bir ara.</em></h2>
-            <p class="flow-deck">Bir çizgi kayar. Renkler yer değiştirir. Görüntü parçalanır. Alıştığımız düzen bozulduğunda, başka ne görebiliriz?</p>
+            <p class="flow-kicker">MALUM NASIL BAKAR · 03 / 03</p>
+            <h2 id="flowTitle-glitch">Efsane<br><em>çatlayınca.</em></h2>
+            <p class="flow-deck">Kruvasan Osmanlı'dan mı geliyor? Isırık Turing için mi? Güzel hikâyeyi severiz ama önce belgeye bakarız. Efsaneyi efsane, belgeyi belge diye anlatırız.</p>
           </div>
           <figure class="flow-art">
-            <div class="flow-stage" data-kind="glitch"><video id="flowVideo-glitch" src="assets/gpt-v2/referans-glitch.mp4" poster="assets/gpt-v2/glitch.jpg" muted playsinline preload="metadata" aria-label="GLITCH FASHION"></video></div>
+            <div class="flow-stage" data-kind="glitch"><video id="flowVideo-glitch" src="assets/gpt-v2/referans-glitch.mp4" poster="assets/gpt-v2/glitch.jpg" muted playsinline preload="metadata" aria-label="Bozulan bir görüntü animasyonu"></video></div>
           </figure>
         </div>
       </div>
     </section>
+<section class="flow-study v9-story" id="bir-isaret" aria-labelledby="title-bir-isaret" data-hold-ms="800" data-v9-story="bir-isaret"><div class="flow-shell"><div class="flow-layout"><div class="flow-copy"><p class="flow-kicker">MALUM / BİÇİMİN HİKÂYESİ</p><h2 id="title-bir-isaret">Bir işaret.<br><em>Bin ihtimal.</em></h2><p class="flow-deck">Bir çizgi değişir, bütün anlam değişir. Bazen bir işaret, uzun bir hikâyenin en kısa hâlidir.</p></div><figure class="flow-art"><div class="flow-stage v9-stage" data-format="square"><video id="malumLogoFilm" src="assets/references/recent-dessn.mp4" poster="assets/references/recent-dessn-poster.webp" muted playsinline preload="metadata" aria-label="MALUM yazılı, değişen on üç logo biçimi"></video><svg id="logoLocalization" class="logo-localization" viewBox="0 0 1080 1080" aria-hidden="true"><defs><filter id="logoGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" seed="11"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".13"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter></defs><g filter="url(#logoGrain)"><rect x="349" y="651" width="388" height="104" fill="var(--logo-paper,#e7e4db)"/><text x="355" y="742" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="111" textLength="368" lengthAdjust="spacingAndGlyphs" fill="var(--logo-ink,#181816)">MALUM</text></g></svg></div></figure></div></div></section>
+<section class="flow-study v9-story" id="gozunun-icine" aria-labelledby="title-gozunun-icine" data-hold-ms="0" data-v9-story="gozunun-icine"><div class="flow-shell"><div class="flow-layout"><div class="flow-copy"><p class="flow-kicker">MALUM / GÖRÜNENİN ÖTESİ</p><h2 id="title-gozunun-icine">Gözünün<br><em>içine bak.</em></h2><p class="flow-deck">Bakmak bir başlangıç. Biraz daha kalınca, görüntünün içinden başka bir dünya açılır.</p></div><figure class="flow-art"><div class="flow-stage v9-stage" data-format="square"><video id="rabbitFilm" src="assets/references/recent-rabbit-hole.mp4" poster="assets/references/recent-rabbit-hole-poster.webp" muted playsinline preload="metadata" aria-label="Dokular arasında dönüşen göz ve tavşan animasyonu"></video></div></figure></div></div></section>
+<section class="flow-study v9-story" id="mumkun-olsaydi" aria-labelledby="title-mumkun-olsaydi" data-hold-ms="0" data-v9-story="mumkun-olsaydi"><div class="flow-shell"><div class="flow-layout"><div class="flow-copy"><p class="flow-kicker">MALUM / HAYALİN SINIRI</p><h2 id="title-mumkun-olsaydi">Ya mümkün<br><em>olsaydı?</em></h2><p class="flow-deck">Ayı bir merdivenle toplamak. Bulutları tarlada yetiştirmek. Her şey, birinin sormasıyla başlar.</p></div><figure class="flow-art"><div class="flow-stage v9-stage" data-format="portrait"><video id="surrealFilm" src="assets/references/recent-surreal.mp4" poster="assets/references/recent-surreal-poster.webp" muted playsinline preload="metadata" aria-label="Gerçeküstü doğa ve insan sahneleri"></video></div></figure></div></div></section>
+<section class="flow-study v9-story" id="kafanin-icinde" aria-labelledby="title-kafanin-icinde" data-hold-ms="0" data-v9-story="kafanin-icinde"><div class="flow-shell"><div class="flow-layout"><div class="flow-copy"><p class="flow-kicker">MALUM / DÜŞÜNCENİN KATMANLARI</p><h2 id="title-kafanin-icinde">Kafanın<br>içindeki<br><em>dünya.</em></h2><p class="flow-deck">Bir yüzün içinde başka bir yüz. Bir düşüncenin ardında başka bir soru. Malum, gördüğünün bir de içi var.</p></div><figure class="flow-art"><div class="flow-stage v9-stage" data-format="poster"><img src="assets/malum-head-space.png" alt="MALUM başlıklı, iç içe geçen siyah beyaz portre posteri" loading="lazy"></div></figure></div></div></section>
+<section class="flow-study v9-story" id="einstein-kadrajda" aria-labelledby="title-einstein-kadrajda" data-hold-ms="600" data-v9-story="einstein-kadrajda"><div class="flow-shell"><div class="flow-layout"><div class="flow-copy"><p class="flow-kicker">MALUM / TARİHTEN BİR SELFIE</p><h2 id="title-einstein-kadrajda">Her şey<br><em>göreli.</em></h2><p class="flow-deck">Einstein ön kamerayı keşfetseydi. Biraz merak, biraz ciddiyetsizlik. Zamanın dışından bir kare.</p></div><figure class="flow-art"><div class="flow-stage v9-stage" data-format="phone"><video id="einsteinFilm" src="assets/malum-einstein-camera.mp4" poster="assets/malum-einstein-camera-poster.jpg" muted playsinline preload="metadata" aria-label="El çizimi kamera arayüzünde Einstein selfie animasyonu"></video></div></figure></div></div></section>
+<section class="flow-study v9-story" id="sehrin-kapilari" aria-labelledby="title-sehrin-kapilari" data-hold-ms="0" data-v9-story="sehrin-kapilari"><div class="flow-shell"><div class="flow-layout"><div class="flow-copy"><p class="flow-kicker">MALUM / ŞEHRİN MEÇHULÜ</p><h2 id="title-sehrin-kapilari">Bir kapı.<br><em>Bin hikâye.</em></h2><p class="flow-deck">Her gün önünden geçtiğin bir kapı. Ardında hiç duymadığın bir şehir. Malum, içeri bakınca başlar.</p></div><figure class="flow-art"><div class="flow-stage v9-stage" data-format="landscape"><video id="cityFilm" src="assets/malum-city.mp4" poster="assets/malum-city-poster.jpg" muted playsinline preload="metadata" aria-label="Metro kapılarından açılan gece şehri"></video><div class="city-title" id="cityTitle">ŞEHRİN KAPILARI<br>AÇILIYOR</div><div class="city-quote" id="cityQuote" hidden>Her kapı bir hikâyeye açılır.</div></div></figure></div></div></section>
+<section class="flow-study v9-story" id="cizginin-hafizasi" aria-labelledby="title-cizginin-hafizasi" data-hold-ms="0" data-v9-story="cizginin-hafizasi"><div class="flow-shell"><div class="flow-layout"><div class="flow-copy"><p class="flow-kicker">MALUM / BİR ÇİZGİNİN PEŞİNDE</p><h2 id="title-cizginin-hafizasi">Bir çizginin<br><em>hafızası.</em></h2><p class="flow-deck">Gözler, eller, yıldızlar. Her kare bir öncekinden doğar; bir çizgi, koca bir dünyayı hatırlar.</p></div><figure class="flow-art"><div class="flow-stage v9-stage" data-format="square"><video id="inkFilm" src="assets/references/recent-ink.mp4" poster="assets/references/recent-ink-poster.webp" muted playsinline preload="metadata" aria-label="Hareketli mürekkep çizimi"></video></div></figure></div></div></section>
     <section class="reels" id="videolar" aria-labelledby="reelsTitle">
-      <div class="section-heading"><div><p class="eyebrow">MALUM / VİDEOLAR</p><h2 id="reelsTitle">İzlemeye değer.</h2></div><span class="demo-label">16 VİDEO</span></div>
+      <div class="section-heading"><div><p class="eyebrow">MALUM / VİDEOLAR</p><h2 id="reelsTitle">İzlemeye değer.</h2></div><span class="demo-label">16 VİDEO · 22 DAKİKA</span></div>
       <div class="reel-grid">
-<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-b04.mp4" aria-label="Kız Kulesi videosunu oynat"><img src="assets/reel-b04.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>KIZ KULESİ</span><span>B04</span></div></article>
-<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-b05.mp4" aria-label="Karanfil videosunu oynat"><img src="assets/reel-b05.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>KARANFIL</span><span>B05</span></div></article>
-<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-b06.mp4" aria-label="Saat videosunu oynat"><img src="assets/reel-b06.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>SAAT</span><span>B06</span></div></article>
-<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-b09.mp4" aria-label="Şeref Stadı videosunu oynat"><img src="assets/reel-b09.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>ŞEREF STADI</span><span>B09</span></div></article>
-<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-b10.mp4" aria-label="Ritim videosunu oynat"><img src="assets/reel-b10.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>RİTİM</span><span>B10</span></div></article>
-<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-e09.mp4" aria-label="Strava videosunu oynat"><img src="assets/reel-e09.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>STRAVA</span><span>E09</span></div></article>
-<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-e13.mp4" aria-label="Kolezyum videosunu oynat"><img src="assets/reel-e13.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>KOLEZYUM</span><span>E13</span></div></article>
-<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-e16.mp4" aria-label="Las Meninas videosunu oynat"><img src="assets/reel-e16.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>LAS MENINAS</span><span>E16</span></div></article>
-<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-s001.mp4" aria-label="Star Wars videosunu oynat"><img src="assets/reel-s001.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>STAR WARS</span><span>S001</span></div></article>
-<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-t39.mp4" aria-label="Captcha videosunu oynat"><img src="assets/reel-t39.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>CAPTCHA</span><span>T39</span></div></article>
-<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-u019.mp4" aria-label="Uzay Güneş videosunu oynat"><img src="assets/reel-u019.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>UZAY GÜNEŞ</span><span>U019</span></div></article>
-<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-u023.mp4" aria-label="Kahvaltı videosunu oynat"><img src="assets/reel-u023.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>KAHVALTI</span><span>U023</span></div></article>
-<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-u029.mp4" aria-label="Kruvasan videosunu oynat"><img src="assets/reel-u029.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>KRUVASAN</span><span>U029</span></div></article>
-<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-u042.mp4" aria-label="Apple videosunu oynat"><img src="assets/reel-u042.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>APPLE</span><span>U042</span></div></article>
-<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-u115.mp4" aria-label="Elektrikli videosunu oynat"><img src="assets/reel-u115.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>ELEKTRIKLI</span><span>U115</span></div></article>
-<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-u122.mp4" aria-label="Noel Baba videosunu oynat"><img src="assets/reel-u122.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>NOEL BABA</span><span>U122</span></div></article>
+<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-t39.mp4" aria-label="Captcha videosunu oynat"><img src="assets/reel-t39.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>01 · TEKNOLOJİ</span><span>1:29</span></div><h3>“Robot değilim” derken bedava çalıştın.</h3></article>
+<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-u122.mp4" aria-label="Noel Baba videosunu oynat"><img src="assets/reel-u122.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>02 · EFSANE</span><span>1:35</span></div><h3>Noel Baba memleketine kostümle döndü.</h3></article>
+<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-b06.mp4" aria-label="Saat videosunu oynat"><img src="assets/reel-b06.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>03 · TARİH</span><span>1:07</span></div><h3>Bir günde iki kez öğle oldu.</h3></article>
+<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-u042.mp4" aria-label="Apple videosunu oynat"><img src="assets/reel-u042.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>04 · TEKNOLOJİ</span><span>1:20</span></div><h3>O ısırık Turing için mi?</h3></article>
+<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-b04.mp4" aria-label="Kız Kulesi videosunu oynat"><img src="assets/reel-b04.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>05 · ŞEHİR</span><span>1:20</span></div><h3>Boğaz'ın en romantik karantinası.</h3></article>
+<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-e09.mp4" aria-label="Strava videosunu oynat"><img src="assets/reel-e09.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>06 · TEKNOLOJİ</span><span>1:14</span></div><h3>Sabah koşusu gizli üsleri ele verdi.</h3></article>
+<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-u023.mp4" aria-label="Kahvaltı videosunu oynat"><img src="assets/reel-u023.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>07 · DİL</span><span>1:03</span></div><h3>Hiç gelmeyecek kahvenin altlığı.</h3></article>
+<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-b05.mp4" aria-label="Karanfil videosunu oynat"><img src="assets/reel-b05.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>08 · TARİH</span><span>1:39</span></div><h3>Radyoda bir şarkı çaldı, askerler yola çıktı.</h3></article>
+<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-e13.mp4" aria-label="Kolezyum videosunu oynat"><img src="assets/reel-e13.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>09 · TARİH</span><span>1:07</span></div><h3>Kolezyum'da kiracı olmak.</h3></article>
+<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-s001.mp4" aria-label="Star Wars videosunu oynat"><img src="assets/reel-s001.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>10 · MÜZİK</span><span>1:36</span></div><h3>Yedi nota: Star Wars mı, İstiklal Marşı mı?</h3></article>
+<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-b09.mp4" aria-label="Şeref Stadı videosunu oynat"><img src="assets/reel-b09.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>11 · SPOR</span><span>1:21</span></div><h3>Sarayın bahçesi, yılı 10 liraya stat oldu.</h3></article>
+<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-u115.mp4" aria-label="Elektrikli araba videosunu oynat"><img src="assets/reel-u115.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>12 · TEKNOLOJİ</span><span>1:30</span></div><h3>Elektrikli araba bu yarışı bir kez kaybetmişti.</h3></article>
+<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-b10.mp4" aria-label="Ritim videosunu oynat"><img src="assets/reel-b10.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>13 · MÜZİK</span><span>1:18</span></div><h3>Bir ritim kanun metnine girdi.</h3></article>
+<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-e16.mp4" aria-label="Las Meninas videosunu oynat"><img src="assets/reel-e16.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>14 · SANAT</span><span>1:47</span></div><h3>Kral aynada, ressam başrolde.</h3></article>
+<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-u019.mp4" aria-label="Uzay istasyonu videosunu oynat"><img src="assets/reel-u019.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>15 · BİLİM</span><span>1:31</span></div><h3>Günde 16 gün doğumu, tek uyku.</h3></article>
+<article class="reel"><button class="reel-play" type="button" data-src="assets/reel-u029.mp4" aria-label="Kruvasan videosunu oynat"><img src="assets/reel-u029.webp" alt="" width="540" height="960" loading="lazy"><span class="story-arrow" aria-hidden="true">▶</span></button><div class="story-meta"><span>16 · YEMEK</span><span>1:21</span></div><h3>Kruvasanın zaferi fırında değil, kitapta pişti.</h3></article>
       </div>
     </section>
-    <footer class="footer"><a class="footer-logo" href="#baslangic">MALUM</a><div class="footer-bottom"><p>NEYİ DEĞİŞTİRDİĞİYLE İLGİLENİYORUZ.</p><a href="https://www.instagram.com/malum.tr/" target="_blank" rel="noopener noreferrer">INSTAGRAM / @MALUM.TR ↗</a><a href="#baslangic">BAŞA DÖN ↑</a><span>© MALUM 2026</span></div></footer>
+<section class="flow-study v9-story" id="sifreyi-bilen" aria-labelledby="title-sifreyi-bilen" data-hold-ms="0" data-v9-story="sifreyi-bilen"><div class="flow-shell"><div class="flow-layout"><div class="flow-copy"><p class="flow-kicker">MALUM / MERAKLILAR KULÜBÜ</p><h2 id="title-sifreyi-bilen">Şifreyi<br><em>bilen gelsin.</em></h2><p class="flow-deck">İçeride tanıdık şeylerin hiç duymadığın hikâyeleri var. Tek bir şifre: merak.</p><form id="whiskerForm" class="inline-code"><label for="whiskerCode">BEŞ HARF. BİR İPUCU: SOL ÜST KÖŞE.</label><div><input id="whiskerCode" placeholder="Şifreyi yaz" maxlength="20" required autocomplete="off"><button type="submit" aria-label="Şifreyi kontrol et">↗</button></div><p id="whiskerStatus" role="status"></p></form></div><figure class="flow-art"><div class="flow-stage v9-stage" data-format="square"><img src="assets/malum-whisker.png" alt="Hardal sarısı fonda kamuflaj şapkalı, gözlüklü Maine Coon kedi" loading="lazy"></div></figure></div></div></section>
+    <footer class="footer"><div class="footer-cta"><div><h2>Yeni hikâyeler<br><em>yolda.</em></h2><p>Yayına girdiğinde ilk sen gör. Instagram'da @malum.tr.</p></div><a class="follow" href="https://www.instagram.com/malum.tr/" target="_blank" rel="noopener noreferrer">INSTAGRAM'DA TAKİP ET <span aria-hidden="true">↗</span></a></div><a class="footer-logo" href="#baslangic">MALUM</a><div class="footer-bottom"><p>MALUM OLANIN MEÇHUL TARAFI.</p><a href="mailto:contact@malumtr.com">CONTACT@MALUMTR.COM</a><a href="https://www.instagram.com/malum.tr/" target="_blank" rel="noopener noreferrer">INSTAGRAM / @MALUM.TR ↗</a><a href="sayfalar/12-uyelik.html" data-open-auth="welcome">ÜYE OL ↗</a><a href="#baslangic">BAŞA DÖN ↑</a><span>© MALUM 2026</span></div></footer>
   </main>
-  <dialog class="story-dialog" id="storyDialog" aria-labelledby="dialogTitle"><div class="dialog-top"><span>MALUM / ÖRNEK HİKÂYE</span><button class="dialog-close" type="button" aria-label="Hikâyeyi kapat">KAPAT ✕</button></div><div class="dialog-content"><p class="eyebrow" id="dialogCategory"></p><h2 id="dialogTitle"></h2><img id="dialogImage" src="assets/image-08-3845a909a6.webp" alt=""><video id="dialogVideo" src="assets/video-11-yeni.mp4" poster="assets/image-10-42cc91805f.webp" controls playsinline preload="none" hidden></video><p id="dialogText"></p><p class="prototype-note">Editoryal taslak / görsel ve hareket denemesi.</p></div></dialog>
+  <dialog class="auth-dialog" id="v9AuthDialog" aria-label="MALUM Üyelik ve Giriş">
+  <a class="auth-back" href="#baslangic" data-close-auth style="color:#1825ff!important;">← <span style="color:#1825ff;font-weight:bold;">MALUM</span>’A DÖN</a>
+  <section class="auth-stage is-welcome" id="modalAuthStage">
+    <video class="auth-background" id="dialogAuthVideo" src="assets/references/recent-login.mp4" poster="assets/references/recent-login-poster.jpg" muted autoplay loop playsinline preload="auto" data-autoplay data-always-motion aria-hidden="true"></video>
+    <div class="auth-welcome" id="modalAuthWelcome">
+      <a class="auth-brand" href="#baslangic" data-close-auth aria-label="Malum ana sayfa">
+        <svg viewBox="0 0 1774 887" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <defs><filter id="brandModalWelcome" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 -1 2 0 -.75" result="letters"/>
+            <feFlood flood-color="#1825ff" result="ink"/><feComposite in="ink" in2="letters" operator="in"/>
+          </filter></defs>
+          <image href="assets/image-05-8fe71bf6dd.webp" width="1774" height="887" filter="url(#brandModalWelcome)"/>
+        </svg>
+      </a>
+      <h1>Her malumun<br>bir meçhulü var.</h1>
+      <p>Merakını yanında getir.</p>
+      <button class="auth-welcome-button" id="modalBeginSignup" type="button">Malum için kayıt ol <span aria-hidden="true">↗</span></button>
+      <a class="auth-welcome-signin" href="#giris" data-auth-switch="signin">Zaten üyeyim · Giriş yap</a>
+    </div>
+    <div class="auth-box" id="modalAuthFormPanel" hidden>
+      <a class="auth-brand" href="#baslangic" data-close-auth aria-label="Malum ana sayfa">
+        <svg viewBox="0 0 1774 887" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <defs><filter id="brandModalForm" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 -1 2 0 -.75" result="letters"/>
+            <feFlood flood-color="#1825ff" result="ink"/><feComposite in="ink" in2="letters" operator="in"/>
+          </filter></defs>
+          <image href="assets/image-05-8fe71bf6dd.webp" width="1774" height="887" filter="url(#brandModalForm)"/>
+        </svg>
+      </a>
+      <h1 id="modalAuthHeading">Yeniden merhaba,<br>meraklı insan.</h1>
+      <p class="auth-deck">Her malumun bir meçhulü var.</p>
+      <form id="modalAuthForm" data-mode="signin">
+        <div class="auth-field" id="modalNameField" hidden>
+          <label for="modalAuthName">Adın</label>
+          <input id="modalAuthName" name="name" placeholder="Adın soyadın" autocomplete="name" maxlength="80">
+        </div>
+        <div class="auth-field">
+          <label for="modalAuthEmail">E-posta adresin</label>
+          <input id="modalAuthEmail" name="email" type="email" placeholder="sen@ornek.com" autocomplete="email" maxlength="160" required>
+        </div>
+        <div class="auth-field">
+          <label for="modalAuthPassword">Şifren</label>
+          <div class="password-wrap">
+            <input id="modalAuthPassword" type="password" placeholder="Şifreni yaz" minlength="8" maxlength="128" autocomplete="current-password" required>
+            <button type="button" class="password-toggle" id="modalPasswordToggle" aria-pressed="false">Göster</button>
+          </div>
+        </div>
+        <button type="submit" class="v9-button" id="modalAuthSubmit">Giriş yap <span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="auth-switch" id="modalSwitchToSignup">İlk kez mi geliyorsun?<a href="#uyelik" data-auth-switch="welcome">Üye ol</a></p>
+      <p class="auth-switch" id="modalSwitchToSignin" hidden>Zaten üye misin?<a href="#giris" data-auth-switch="signin">Giriş yap</a></p>
+      <div id="modalAuthSuccess" class="auth-success" hidden>
+        <div class="success-eye">
+          <svg viewBox="0 0 160 100" aria-hidden="true"><path d="M8 53C50 45 70 4 109 12C134 17 145 39 152 59C128 28 105 20 77 36C48 54 26 64 8 53ZM8 55C41 99 90 106 122 78C134 67 143 60 152 59C121 51 100 76 73 79C43 83 24 68 8 55Z" fill="currentColor"/><circle cx="83" cy="56" r="14" fill="currentColor"/></svg>
+        </div>
+        <h2 data-welcome>Hoş geldin.</h2>
+        <button type="button" class="v9-button" id="modalSuccessChat">Sohbete katıl ↗</button>
+        <button type="button" class="v9-button outline" data-close-auth>Hikâyeleri keşfet ↗</button>
+      </div>
+      <p id="modalAuthResult" class="auth-result" role="status"></p>
+      <p class="auth-note">Yerel üyelik demosu. Bu tarayıcıda denenir.<br>Gerçek hesap ve e-posta doğrulaması oluşturmaz.</p>
+    </div>
+  </section>
+</dialog>
+<dialog class="story-dialog" id="storyDialog" aria-labelledby="dialogTitle"><div class="dialog-top"><span>MALUM / HİKÂYE</span><button class="dialog-close" type="button" aria-label="Hikâyeyi kapat">KAPAT ✕</button></div><div class="dialog-content dialog-grid"><div class="dialog-media"><video id="dialogVideo" controls playsinline preload="none"></video></div><div class="dialog-copy"><p class="eyebrow" id="dialogCategory"></p><h2 id="dialogTitle"></h2><p class="dialog-text" id="dialogText"></p><p class="dialog-quote" id="dialogQuote"></p></div></div></dialog>
 <script>(() => {
   'use strict';
   const $ = selector => document.querySelector(selector);
@@ -686,9 +845,11 @@
   if (location.hash && location.hash !== '#baslangic') finishIntro();
 
   const stories=[
-    {category:'TEKNOLOJİ / YENİ DENGELER',title:'Gelecek, kimin elinde?',image:'assets/image-08-3845a909a6.webp',text:'Bir araç, onu kullananı da değiştirir. Bu dosya fikri, yapay zekânın iş, üretim ve kararlar üzerindeki etkisine farklı açılardan bakmak için bir başlangıç. Henüz yayımlanmış bir haber değil; Malum’un görsel dilini denemek için hazırlanmış editoryal taslak.'},
-    {category:'TOPLUM / ŞEHİR',title:'Bir şehrin hafızası nerede saklanır?',image:'assets/image-09-27c6b0a6dc.webp',text:'Binalarda mı, seslerde mi, her gün tekrarlanan küçük alışkanlıklarda mı? Bir şehrin dönüşümünü, geride bıraktığı izlerden okuyan bir hikâye önerisi. Bu sayfa, gerçek bir dosya için kullanılabilecek görsel ve tipografik düzeni gösteriyor.'},
-    {category:'TOPLUM / BAĞLANTI',title:'Bir ağ sustuğunda, şehirde ne değişir?',video:true,text:'İletişim görünmezken, bir kesinti onu görünür kılar. Bu kısa video, bağlantı ile şehir hayatının ilişkisini anlatmak için daha önce hazırlanan görsel denemeyi gösteriyor.'}
+    {category:'TEKNOLOJİ · 1:20',title:'O ısırık Turing için mi?',code:'u042',text:'Apple logosundaki ısırığın, bilgisayarın babası sayılan Alan Turing’e bir selam olduğu yıllardır anlatılır. Turing’in yanında gerçekten ısırılmış bir elma bulunmuştu. Logodaki ısırığın sebebi ise çok daha sıradan: küçük boyutta elma bir kiraza benzemesin.',quote:'Malum, bazen efsane gerçeğe daha iyi oturur.'},
+    {category:'TEKNOLOJİ · 1:14',title:'Sabah koşusu, gizli üsleri ele verdi.',code:'e09',text:'2017’nin sonunda Strava, bir milyardan fazla aktiviteyi tek bir dünya haritasında birleştirdi. Bir üniversite öğrencisi, haritanın karanlık kalan bölgelerinde parlak şekiller fark etti: her sabah aynı turu atan askerler, üslerinin sınırlarını kendi adımlarıyla çizmişti.',quote:'Malum, her küçük iz büyük resmin parçasıdır.'},
+    {category:'TARİH · 1:07',title:'Bir günde iki kez öğle oldu.',code:'b06',text:'1883’e kadar Kuzey Amerika’da yüzlerce yerel saat vardı; öğlen, her kentte güneş tepeye çıkınca başlıyordu. Tarifeleri birbirini tutmayan demiryolu şirketleri ülkeyi saat dilimlerine böldü. 18 Kasım 1883’te istasyon saatleri yeniden kuruldu ve bazı yerlerde öğle iki kez yaşandı.',quote:'Malum, zamanı bile birileri kurar.'},
+    {category:'ŞEHİR · 1:20',title:'Boğaz’ın en romantik karantinası.',code:'b04',text:'Çoğumuz onu prenses ve yılan efsanesiyle tanırız. Oysa aynı ada hemen her yüzyılda başka bir işe koyuldu: gözetleme kulesi, fener, salgın yıllarında karantina yeri, radar istasyonu, restoran.',quote:'Malum, tarih her zaman oradadır.'},
+    {category:'TARİH · 1:07',title:'Kolezyum’da kiracı olmak.',code:'e13',text:'Gösteriler altıncı yüzyılda bitince dünyanın en büyük arenası boş kalmadı. Orta Çağ belgeleri, kemerlerin altında kiraya verilen evlerden söz ediyor: dükkânlar, depolar, ahırlar ve bir köşede güçlü bir ailenin kalesi.',quote:'Malum, her iz bir hikâyedir.'}
   ];
   const dialog=$('#storyDialog');
   const video=$('#dialogVideo');
@@ -700,11 +861,13 @@
     $('#dialogTitle').textContent=story.title;
     $('#dialogCategory').textContent=story.category;
     $('#dialogText').textContent=story.text;
-    const img=$('#dialogImage');
-    img.hidden=!!story.video;video.hidden=!story.video;
-    if(story.image){img.src=story.image;img.alt=button.querySelector('img').alt;}
+    $('#dialogQuote').textContent=story.quote;
+    document.querySelectorAll('.reel-grid video').forEach(v=>v.pause());
+    video.poster=`assets/reel-${story.code}.webp`;
+    video.src=`assets/reel-${story.code}.mp4`;
     dialog.showModal();document.body.classList.add('dialog-open');
     $('.dialog-close').focus();
+    video.play().catch(()=>{});
   }));
   $('.dialog-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
@@ -744,7 +907,7 @@
   for(const section of sections){
     const video=section.querySelector('video');
     if(!video)continue;
-    const holdMs=Number(section.dataset.holdMs)||HOLD_MS;
+    const holdMs=section.hasAttribute('data-hold-ms')?Math.max(0,Number(section.dataset.holdMs)||0):HOLD_MS;
     const state={phase:'idle',timer:null,retry:null,holdRemaining:holdMs,holdStarted:0,cycles:0};
     video.muted=true;video.defaultMuted=true;video.loop=false;video.controls=false;
     const phase=value=>{state.phase=value;video.dataset.phase=value;};
@@ -833,5 +996,53 @@ window.MALUM_AI_TYPE_FRAMES=[5, 6, 7, 12, 13, 24, 25, 28, 29, 30, 31, 35, 36, 37
 })();
 
 </script>
-</body>
+<script>
+/* v8: kapanış cümleleri şeridi ve kaydırınca beliren öğeler. */
+(() => {
+  'use strict';
+  const nav=document.getElementById('nav'),footer=document.querySelector('.footer');
+  const tuckNav=()=>nav.classList.toggle('is-away',footer.getBoundingClientRect().top<90);
+  window.addEventListener('scroll',tuckNav,{passive:true});
+  window.addEventListener('resize',tuckNav,{passive:true});
+  tuckNav();
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ticker=document.getElementById('ticker');
+  if(ticker){ /* Şerit, "hareketi azalt" ayarı açıkken de akar (Sergen, 10 Kasım). */
+    const group=ticker.querySelector('.ticker-group');
+    const copy=group.cloneNode(true);
+    copy.setAttribute('aria-hidden','true');
+    group.after(copy);
+    ticker.classList.add('is-live');
+  }
+  if(calm||!('IntersectionObserver' in window))return;
+  const items=[...document.querySelectorAll('.manifesto h2,.manifesto-bottom,.section-heading,.feature-story,.small-story,.flow-copy,.flow-art,.reel,.footer-cta')];
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      entry.target.classList.add('is-in');
+      observer.unobserve(entry.target);
+    }
+  },{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+  let column=0,lastTop=null;
+  for(const item of items){
+    if(item.classList.contains('reel')||item.classList.contains('small-story')){
+      const top=item.offsetTop;
+      column=top===lastTop?column+1:0;lastTop=top;
+      item.style.setProperty('--reveal-delay',`${Math.min(column,5)*70}ms`);
+    }
+    item.classList.add('reveal');
+    observer.observe(item);
+  }
+})();
+</script>
+<button class="contact-launcher" data-open-dialog="v9Contact" type="button" aria-haspopup="dialog"><span aria-hidden="true">↗</span> Bize ulaşın</button>
+<dialog class="contact-dialog" id="v9Contact" aria-labelledby="contactTitle">
+ <header class="contact-header"><div><small>MALUM / BİR MESAJ UZAĞINDA</small><h2 id="contactTitle">Söz sende.</h2></div><button class="v9-close" type="button" data-close aria-label="İletişimi kapat">×</button></header>
+ <div class="contact-tabs" role="tablist" aria-label="İletişim türü"><button id="tabChat" type="button" role="tab" aria-selected="true" aria-controls="contactChat" data-contact-tab="contactChat">Sohbet</button><button id="tabMessage" type="button" role="tab" aria-selected="false" aria-controls="contactLetter" data-contact-tab="contactLetter" tabindex="-1">Mesaj gönder</button></div>
+ <section id="contactChat" role="tabpanel" aria-labelledby="tabChat" class="contact-chat">
+ <div class="chat-top"><div><h3 id="chatTitle">Genel sohbet</h3><span id="chatProfile">Misafir olarak buradasın</span></div><div class="chat-top-actions"><button id="clearChat" class="chat-clear" type="button">Temizle</button><button id="signOut" class="chat-clear" type="button" hidden>Çıkış yap</button></div></div>
+ <div id="chatMessages" class="chat-messages" role="log" aria-label="Sohbet mesajları" aria-live="polite"></div>
+ <form id="chatForm" class="chat-compose"><div class="chat-compose-row"><input id="chatInput" aria-label="Sohbet mesajın" placeholder="Bir merhaba bırak…" required maxlength="2000"><button class="emoji-open" type="button" data-emoji-target="chatInput" aria-label="Sohbete emoji ekle">☺</button><button class="v9-button" type="submit" aria-label="Mesajı gönder">↑</button></div><p id="chatStatus" class="chat-disclaimer" role="status">Prototip sohbeti. Mesajlar yalnızca bu tarayıcıda saklanır.</p><a class="contact-signup" href="sayfalar/12-uyelik.html" data-open-auth="welcome">Üye ol ↗</a></form></section>
+ <section id="contactLetter" role="tabpanel" aria-labelledby="tabMessage" hidden><form class="contact-form" id="contactForm"><label for="contactName">Adın</label><input id="contactName" name="name" autocomplete="name" placeholder="Adın soyadın" required maxlength="80"><label for="contactEmail">E-posta adresin</label><input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="sen@ornek.com" required maxlength="160"><label for="contactMessage">Mesajın</label><div class="contact-message"><textarea id="contactMessage" name="message" placeholder="Bir fikir, bir soru, bir merhaba…" required maxlength="3000"></textarea><button class="emoji-open" data-emoji-target="contactMessage" type="button" aria-label="Mesaja emoji ekle">☺</button></div><button class="v9-button" type="submit">Mesaj gönder <span aria-hidden="true">↗</span></button><p class="contact-note">Prototip: Mesajın bu cihazda kaydedilir. E-posta uygulamandan gönderebilirsin.</p><p id="contactResult" class="contact-result" role="status"></p><button id="contactDownload" class="contact-download" type="button" hidden>Mesajı indir</button><a id="contactMail" class="contact-mail" hidden>E-posta uygulamasında aç ↗</a></form></section>
+</dialog><script src="assets/v9.js" defer></script></body>
 </html>
